@@ -77,8 +77,32 @@
         "title": "As despedidas na Toca: O luto, a preparação e o nosso adeus ao Ambrósio",
         "excerpt": "Perder um companheiro é doloroso. Como lidar com o luto, as opções de cremação e a nossa homenagem viva ao Ambrósio e ao Floco.",
         "date": "8 Novembro, 2026",
+        "featured": false,
+        "active": true,
+        "hero": "hero.jpg",
+        "card": "card.jpg",
+        "imgIa": false
+    },
+    {
+        "id": 8,
+        "slug": "8-cuidados-senior",
+        "title": "Porquinhos séniores: o que muda com a idade e como ajudar",
+        "excerpt": "O legado do Ambrósio e o que a sua longa vida nos ensinou sobre os cuidados essenciais com porquinhos-da-índia na fase sénior.",
+        "date": "16 Novembro, 2026",
         "featured": true,
         "active": true,
+        "hero": "hero.jpg",
+        "card": "card.jpg",
+        "imgIa": true
+    },
+    {
+        "id": 9,
+        "slug": "9-balanca",
+        "title": "A Balança e a Cenoura: Porque é que pesar o teu porquinho-da-índia pode salvar-lhe a vida",
+        "excerpt": "Descobre por que razão a balança de cozinha é a tua maior aliada na saúde do teu porquinho.",
+        "date": "15 Novembro, 2026",
+        "featured": false,
+        "active": false,
         "hero": "hero.jpg",
         "card": "card.jpg",
         "imgIa": false

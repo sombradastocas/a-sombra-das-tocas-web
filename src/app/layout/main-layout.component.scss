@@ -208,3 +208,22 @@ font-size: 0.75rem;
 }
 }
 }
+.footer__socials {
+    display: flex;
+    flex-direction: row !important; /* Força os ícones a ficarem numa linha horizontal */
+    flex-wrap: wrap; /* Impede que fiquem cortados se o ecrã do telemóvel for muito pequeno */
+    align-items: center; /* Alinha todos os ícones ao centro */
+    gap: 1.5rem;
+}
+
+.footer__socials a {
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none; /* Remove o sublinhado caso o teu tema o adicione */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer__socials a:hover {
+    color: #a8d5ba;
+    transform: translateY(-3px);
+}
