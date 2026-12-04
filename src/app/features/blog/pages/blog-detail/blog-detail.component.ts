@@ -1,8 +1,9 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { map, switchMap } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs';
 import { BlogService } from '../../../../core/services/blog/blog.service';
+import { SeoService } from '../../../../core/services/seo.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -16,11 +17,31 @@ import { CommonModule } from '@angular/common';
 export class BlogDetailComponent {
     private route = inject(ActivatedRoute);
     private blog = inject(BlogService);
+    private seo = inject(SeoService);
 
     article = toSignal(
         this.route.paramMap.pipe(
             map(params => params.get('slug')!),
-            switchMap(slug => this.blog.getBySlug(slug))
+            switchMap(slug => this.blog.getBySlug(slug)),
+            tap(article => {
+                if (article) {
+                    const plainText = article.content
+                        .replace(/<[^>]*>/g, ' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                    const description = plainText
+                        ? plainText.slice(0, 155) + (plainText.length > 155 ? '...' : '')
+                        : 'Artigo sobre cuidados e histórias de porquinhos-da-índia.';
+
+                    this.seo.updateSeo({
+                        title: article.title,
+                        description,
+                        image: article.imageUrl || article.hero,
+                        url: `/blog/${article.slug}`,
+                        type: 'article'
+                    });
+                }
+            })
         )
     );
 }

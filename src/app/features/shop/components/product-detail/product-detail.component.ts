@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
-import { Title, Meta } from '@angular/platform-browser';
+import { SeoService } from '../../../../core/services/seo.service';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'; // Added Forms
@@ -19,8 +19,7 @@ import { ReviewService } from '../../../../core/services/review.service'; // Add
   templateUrl: './product-detail.component.html',
 })
 export class ProductDetailComponent implements OnInit {
-    private titleService = inject(Title);
-    private metaService = inject(Meta);
+    private seo = inject(SeoService);
     private route = inject(ActivatedRoute);
     private productService = inject(ShopProductService);
     private notiService = inject(NotificationService);
@@ -63,13 +62,13 @@ export class ProductDetailComponent implements OnInit {
             this.productService.getProductById(id).subscribe({
                 next: (data) => {
                     this.product.set(data);
-                    this.titleService.setTitle(`${data.name} | Luz do Refúgio`);
-
-                    this.metaService.updateTag({ name: 'description', content: `Descubra a vela ${data.name}. ${data.description}` });
-
-                    // Tentar atualizar a imagem de partilha (Funciona no Facebook, no WhatsApp é mais difícil em SPAs sem SSR)
-                    this.metaService.updateTag({ property: 'og:title', content: data.name });
-                    this.metaService.updateTag({ property: 'og:image', content: 'https://www.luzdorefugio.pt/assets/' + this.productImages()[0] });
+                    this.seo.updateSeo({
+                        title: `${data.name} — Comprar Online`,
+                        description: data.description || `Compra ${data.name} para porquinhos-da-índia com envio para todo o país.`,
+                        image: `https://www.sombradastocas.pt/assets/${this.productImages()[0]}`,
+                        url: `/loja/produto/${data.id}`,
+                        type: 'product'
+                    });
                     this.isLoading.set(false);
                 },
                 error: (err) => {

@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
     selector: 'app-about',
@@ -8,7 +9,17 @@ import { RouterLink } from '@angular/router';
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './about.component.scss',
 })
-export class AboutComponent {
+export class AboutComponent implements OnInit {
+    private seo = inject(SeoService);
+
+    ngOnInit() {
+        this.seo.updateSeo({
+            title: 'Sobre Nós',
+            description: 'Conhece o Houdini, o Viriato e a missão da Sombra das Tocas: informação fiável e bem-estar para porquinhos-da-índia em Portugal.',
+            url: '/sobre',
+            type: 'website'
+        });
+    }
 
     pigs = [
         {
