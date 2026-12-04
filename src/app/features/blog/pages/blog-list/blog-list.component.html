@@ -2,8 +2,12 @@
 
     <!-- Cabeçalho da Página -->
     <div class="blog__header">
+        <h1 class="blog__title">
+            A Sombra das <span class="blog__title-accent">Tocas</span>
+        </h1>
+        <div class="blog__divider"></div>
         <p class="blog__subtitle">
-            Histórias da floresta, a beleza dos materiais naturais e a ligação profunda aos nossos companheiros.
+            Bem-estar, cuidados e histórias de porquinhos-da-índia.
         </p>
     </div>
 
@@ -11,45 +15,48 @@
 
         <!-- SECÇÃO HERO: Artigo em Destaque -->
         @if (featuredArticle(); as article) {
-            <article class="hero" [routerLink]="['/blog', article.slug]">
+        <article>
+            <a class="hero" style="display: block;" [routerLink]="['/blog', article.slug]">
 
                 <!-- Imagem de Fundo com Zoom Suave -->
                 <img class="hero__image" [src]="article.heroUrl" [alt]="article.title">
                 @if (article.imgIa) {
-                    <span class="ai-badge">✨ Gerado por IA</span>
+                <span class="ai-badge">✨ Gerado por IA</span>
                 }
                 <!-- Gradiente Escuro (Verde Musgo para Transparente) -->
                 <div class="hero__overlay"></div>
 
                 <!-- Conteúdo sobreposto -->
                 <div class="hero__content">
-                <span class="hero__label">
-                  <span class="hero__label-line"></span> Artigo em Destaque
-                </span>
+                        <span class="hero__label">
+                            <span class="hero__label-line"></span> Artigo em Destaque
+                        </span>
 
                     <h2 class="hero__title">{{ article.title }}</h2>
 
                     <p class="hero__excerpt">{{ article.excerpt }}</p>
 
                     <div>
-                        <span class="hero__button" type="button">Ler História Completa</span>
+                        <span class="hero__button">Ler História Completa</span>
                     </div>
                 </div>
-            </article>
+            </a>
+        </article>
         }
 
         <!-- GRELHA: Artigos Recentes -->
-        <h3 class="blog__section-title">Últimas Publicações</h3>
+        <h2 class="blog__section-title">Últimas Publicações</h2>
 
         <div class="blog__grid">
             @for (article of regularArticles(); track article.id) {
-                <article class="card" [routerLink]="['/blog', article.slug]">
+            <article>
+                <a class="card" [routerLink]="['/blog', article.slug]">
 
                     <!-- Imagem do Card -->
                     <div class="card__media">
                         <img class="card__image" [src]="article.cardUrl" [alt]="article.title">
                         @if (article.imgIa) {
-                            <span class="ai-badge">✨ Gerado por IA</span>
+                        <span class="ai-badge">✨ Gerado por IA</span>
                         }
                         <div class="card__tint"></div>
                     </div>
@@ -68,7 +75,8 @@
                         </div>
                     </div>
 
-                </article>
+                </a>
+            </article>
             }
         </div>
 
