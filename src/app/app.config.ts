@@ -5,6 +5,7 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { routes } from './app.routes';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { provideClientHydration } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -18,6 +19,6 @@ export const appConfig: ApplicationConfig = {
             withViewTransitions()
         ),
         provideHttpClient(withXhr(), withInterceptors([errorInterceptor, authInterceptor])),
-        provideCharts(withDefaultRegisterables())
+        provideCharts(withDefaultRegisterables()), provideClientHydration()
     ]
 };

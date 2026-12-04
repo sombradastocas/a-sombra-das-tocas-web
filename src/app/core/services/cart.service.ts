@@ -1,16 +1,21 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CartItem } from '../models/cart-item.model';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class CartService {
+    private platformId = inject(PLATFORM_ID);
     private storageKey = 'carrinho_luz';
+
     cartItems = signal<CartItem[]>(this.loadFromStorage());
     isCartOpen = signal(false);
+
     totalItemsCount = computed(() =>
         this.cartItems().reduce((acc, item) => acc + item.quantity, 0)
     );
+
     subTotal = computed(() =>
         this.cartItems().reduce((acc, item) => acc + (item.price * item.quantity), 0)
     );
@@ -18,7 +23,9 @@ export class CartService {
     constructor() {
         effect(() => {
             const items = this.cartItems();
-            localStorage.setItem(this.storageKey, JSON.stringify(items));
+            if (isPlatformBrowser(this.platformId)) {
+                localStorage.setItem(this.storageKey, JSON.stringify(items));
+            }
         });
     }
 
@@ -65,6 +72,9 @@ export class CartService {
     }
 
     private loadFromStorage(): CartItem[] {
+        if (!isPlatformBrowser(this.platformId)) {
+            return [];
+        }
         const stored = localStorage.getItem(this.storageKey);
         return stored ? JSON.parse(stored) : [];
     }
