@@ -113,10 +113,22 @@
         "title": "Lutas territoriais nos porquinhos-da-índia: porquê acontecem e como evitá-las",
         "excerpt": "Rosnidos, dentes a bater e perseguições: aprende a distinguir uma hierarquia normal de uma luta a sério e como organizar a toca para ter paz.",
         "date": "30 Novembro, 2026",
-        "featured": true,
+        "featured": false,
         "active": true,
         "hero": "hero.jpg",
         "card": "card.jpg",
         "imgIa": true
+    },
+    {
+        "id": 11,
+        "slug": "11-alimentacao",
+        "title": "Alimentação Sem Mitos: o que os porquinhos-da-índia podem (e não podem) comer",
+        "excerpt": "Feno, vegetais, granulado, o que dar com moderação e o que nunca dar. O guia simples da Sombra das Tocas, com o porquê da ração de mistura e o teste da beterraba.",
+        "date": "6 Dezembro, 2026",
+        "featured": true,
+        "active": true,
+        "hero": "hero.jpg",
+        "card": "card.jpg",
+        "imgIa": false
     }
 ]

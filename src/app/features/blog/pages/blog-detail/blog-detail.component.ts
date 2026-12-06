@@ -1,4 +1,5 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map, switchMap, tap } from 'rxjs';
@@ -18,6 +19,7 @@ export class BlogDetailComponent {
     private route = inject(ActivatedRoute);
     private blog = inject(BlogService);
     private seo = inject(SeoService);
+    private sanitizer = inject(DomSanitizer);
 
     article = toSignal(
         this.route.paramMap.pipe(
@@ -44,4 +46,9 @@ export class BlogDetailComponent {
             })
         )
     );
+
+    safeContent = computed(() => {
+        const content = this.article()?.content;
+        return content ? this.sanitizer.bypassSecurityTrustHtml(content) : '';
+    });
 }

@@ -33,7 +33,7 @@
             <div class="post__divider"></div>
 
             <!-- Corpo do Texto -->
-            <div class="post__content" [innerHTML]="post.content"></div>
+            <div class="post__content" [innerHTML]="safeContent()"></div>
 
         </div>
     </div>
