@@ -1,0 +1,52 @@
+@if (workshop(); as w) {
+<article class="post">
+
+    <!-- Imagem Hero -->
+    <div class="post__hero">
+        <img class="post__hero-image" [src]="w.heroUrl" [alt]="w.title">
+        @if (w.imgIa) {
+        <span class="ai-badge">✨ Gerado por IA</span>
+        }
+        <div class="post__hero-overlay"></div>
+    </div>
+
+    <!-- Cartão Principal -->
+    <div class="post__wrapper">
+        <div class="post__card">
+
+            <a class="post__back" routerLink="/workshop">
+                ← Voltar aos Workshops
+            </a>
+
+            <!-- Metadados do Workshop -->
+            <div class="post__meta">
+                <span>{{ w.date }}</span>
+                <span class="post__meta-dot"></span>
+                <span>{{ w.duration }}</span>
+                <span class="post__meta-dot"></span>
+                <span>{{ w.format }}</span>
+                <span class="post__meta-dot"></span>
+                <span>{{ w.price }}</span>
+            </div>
+
+            <h1 class="post__title">{{ w.title }}</h1>
+            <div class="post__divider"></div>
+
+            <!-- Conteúdo HTML -->
+            <div class="post__content" [innerHTML]="safeContent()"></div>
+
+            <!-- Botão de Inscrição -->
+            @if (w.registrationUrl) {
+            <div class="workshop-cta">
+                <a class="workshop-cta__button" [href]="w.registrationUrl" target="_blank" rel="noopener noreferrer">
+                    Quero Inscrever-me neste Workshop
+                </a>
+                <p class="workshop-cta__note">Vagas limitadas · {{ w.duration }} · {{ w.price }}</p>
+            </div>
+            }
+
+        </div>
+    </div>
+
+</article>
+}

@@ -125,6 +125,18 @@
         "title": "Alimentação Sem Mitos: o que os porquinhos-da-índia podem (e não podem) comer",
         "excerpt": "Feno, vegetais, granulado, o que dar com moderação e o que nunca dar. O guia simples da Sombra das Tocas, com o porquê da ração de mistura e o teste da beterraba.",
         "date": "6 Dezembro, 2026",
+        "featured": false,
+        "active": true,
+        "hero": "hero.jpg",
+        "card": "card.jpg",
+        "imgIa": false
+    },
+    {
+        "id": 12,
+        "slug": "12-feno",
+        "title": "Feno para porquinhos-da-índia: tipos, benefícios e como escolher",
+        "excerpt": "Timóteo, prado ou erva-dos-pomares? Aprende a escolher um feno bom, quanto dar, onde pôr e como guardar, e o que fazer se o teu porquinho não o come.",
+        "date": "13 Dezembro, 2026",
         "featured": true,
         "active": true,
         "hero": "hero.jpg",

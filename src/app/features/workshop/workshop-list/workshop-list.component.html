@@ -1,0 +1,84 @@
+<section class="workshop">
+
+    <!-- Cabeçalho da Página -->
+    <div class="workshop__header">
+        <h1 class="workshop__title">
+            Workshops da <span class="workshop__title-accent">Toca</span>
+        </h1>
+        <div class="workshop__divider"></div>
+        <p class="workshop__subtitle">
+            Aprende na prática a cuidar melhor dos teus porquinhos-da-índia.
+        </p>
+    </div>
+
+    <div class="workshop__container">
+
+        <!-- SECÇÃO HERO: Próximo Workshop em Destaque -->
+        @if (featuredWorkshop(); as workshop) {
+        <article>
+            <a class="hero" style="display: block;" [routerLink]="['/workshop', workshop.slug]">
+
+                <!-- Imagem de Fundo com Zoom Suave -->
+                <img class="hero__image" [src]="workshop.heroUrl" [alt]="workshop.title">
+                @if (workshop.imgIa) {
+                    <span class="ai-badge">✨ Gerado por IA</span>
+                }
+                <!-- Gradiente Escuro (Verde Musgo para Transparente) -->
+                <div class="hero__overlay"></div>
+
+                <!-- Conteúdo sobreposto -->
+                <div class="hero__content">
+                    <span class="hero__label">
+                        <span class="hero__label-line"></span> Próximo Workshop · {{ workshop.duration }}
+                    </span>
+
+                    <h2 class="hero__title">{{ workshop.title }}</h2>
+
+                    <p class="hero__excerpt">{{ workshop.excerpt }}</p>
+
+                    <div>
+                        <span class="hero__button">Ver Detalhes e Inscrição</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+        }
+        <!-- GRELHA: Outros Workshops (só aparece quando houver mais do que o destaque) -->
+        @if (regularWorkshops().length > 0) {
+        <h2 class="workshop__section-title">Todos os Workshops</h2>
+
+        <div class="workshop__grid">
+            @for (workshop of regularWorkshops(); track workshop.id) {
+            <article>
+                <a class="card" [routerLink]="['/workshop', workshop.slug]">
+                    <!-- Imagem do Card -->
+                    <div class="card__media">
+                        <img class="card__image" [src]="workshop.cardUrl" [alt]="workshop.title">
+                        @if (workshop.imgIa) {
+                        <span class="ai-badge">✨ Gerado por IA</span>
+                        }
+                        <div class="card__tint"></div>
+                    </div>
+
+                    <!-- Conteúdo do Card -->
+                    <div class="card__body">
+                        <span class="card__date">{{ workshop.date }} · {{ workshop.duration }} · {{ workshop.price }}</span>
+
+                        <h3 class="card__title">{{ workshop.title }}</h3>
+
+                        <p class="card__excerpt">{{ workshop.excerpt }}</p>
+
+                        <div class="card__link">
+                            Ver Workshop
+                            <svg class="card__arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </div>
+
+                </a>
+            </article>
+            }
+        </div>
+        }
+
+    </div>
+</section>

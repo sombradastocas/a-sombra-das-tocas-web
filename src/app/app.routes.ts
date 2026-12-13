@@ -18,7 +18,10 @@ export const routes: Routes = [
                 path: 'sobre',
                 loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent)
             },
-
+            {
+                path: 'workshop',
+                loadChildren: () => import('./features/workshop/workshop.routes').then(m => m.WORKSHOP_ROUTES)
+            },
             {
                 path: 'loja',
                 loadChildren: () => import('./features/shop/shop.routes').then(m => m.SHOP_ROUTES)

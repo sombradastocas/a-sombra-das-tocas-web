@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "slug": "1-estou-a-pensar-ter-um-porquinho",
+        "title": "Estou a pensar ter um porquinho-da-índia… E agora!",
+        "excerpt": "Sessão prática de 30 minutos para tirar dúvidas antes de adotar: espaço, alimentação, custos reais e o que ninguém te conta antes de trazer um porquinho para casa.",
+        "date": "Data a anunciar",
+        "duration": "30 minutos",
+        "format": "Online",
+        "price": "Gratuito",
+        "heroUrl": "hero.jpg",
+        "cardUrl": "hero.jpg",
+        "featured": true,
+        "active": true
+    }
+]
