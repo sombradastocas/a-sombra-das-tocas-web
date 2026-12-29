@@ -35,15 +35,70 @@
             <!-- Conteúdo HTML -->
             <div class="post__content" [innerHTML]="safeContent()"></div>
 
-            <!-- Botão de Inscrição -->
-            @if (w.registrationUrl) {
+            <!-- Inscrição no próprio site -->
             <div class="workshop-cta">
-                <a class="workshop-cta__button" [href]="w.registrationUrl" target="_blank" rel="noopener noreferrer">
-                    Quero Inscrever-me neste Workshop
-                </a>
+                @if (submitted()) {
+                <div class="workshop-cta__success" role="status">
+                    <strong>Inscrição recebida!</strong>
+                    <p>Ficámos com o teu pedido para <em>{{ w.title }}</em>. Enviaremos os próximos passos por e-mail.</p>
+                </div>
+                } @else if (!showForm()) {
+                    <button type="button" class="workshop-cta__button" (click)="openForm()">
+                        Quero Inscrever-me neste Workshop
+                    </button>
+                } @else {
+                <form [formGroup]="registrationForm" (ngSubmit)="submitRegistration(w.slug)" class="workshop-form" novalidate>
+                    <div class="workshop-form__field">
+                        <label for="reg-name">Nome completo *</label>
+                        <input id="reg-name" type="text" formControlName="name" autocomplete="name" placeholder="O teu nome">
+                        @if (hasError('name')) {
+                        <small class="workshop-form__error">Indica o teu nome.</small>
+                        }
+                    </div>
+
+                    <div class="workshop-form__field">
+                        <label for="reg-email">E-mail *</label>
+                        <input id="reg-email" type="email" formControlName="email" autocomplete="email" placeholder="nome@exemplo.pt">
+                        @if (hasError('email')) {
+                        <small class="workshop-form__error">Introduz um e-mail válido.</small>
+                        }
+                    </div>
+
+                    <div class="workshop-form__field">
+                        <label for="reg-phone">Telefone (opcional)</label>
+                        <input id="reg-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="+351 9xx xxx xxx">
+                    </div>
+
+                    <div class="workshop-form__field">
+                        <label for="reg-notes">Notas ou dúvidas (opcional)</label>
+                        <textarea id="reg-notes" rows="3" formControlName="notes" placeholder="Alguma necessidade específica ou questão?"></textarea>
+                    </div>
+
+                    <label class="workshop-form__consent">
+                        <input type="checkbox" formControlName="consent">
+                        <span>Autorizo o tratamento destes dados para gestão da inscrição neste workshop.</span>
+                    </label>
+                    @if (hasError('consent')) {
+                    <small class="workshop-form__error">Precisas de aceitar para submeter.</small>
+                    }
+
+                    @if (errorMsg(); as err) {
+                    <p class="workshop-form__error" role="alert">{{ err }}</p>
+                    }
+
+                    <div class="workshop-form__actions">
+                        <button type="submit" class="workshop-cta__button" [disabled]="submitting()">
+                            {{ submitting() ? 'A enviar...' : 'Confirmar Inscrição' }}
+                        </button>
+                        <button type="button" class="workshop-form__cancel" (click)="closeForm()" [disabled]="submitting()">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                }
+
                 <p class="workshop-cta__note">Vagas limitadas · {{ w.duration }} · {{ w.price }}</p>
             </div>
-            }
 
         </div>
     </div>
