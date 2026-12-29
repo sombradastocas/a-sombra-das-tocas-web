@@ -49,8 +49,24 @@ module.exports = async function handler(req, res) {
     const mailFromName = process.env.MAIL_FROM_NAME ?? 'A Sombra das Tocas';
     const mailTo = process.env.MAIL_TO;
 
-    if (!encryptionKey || !brevoApiKey || !mailFrom || !mailTo) {
-        return res.status(500).json({ error: 'Configuração de servidor incompleta' });
+    const requiredEnv = {
+        ENCRYPTION_KEY: encryptionKey,
+        BREVO_API_KEY: brevoApiKey,
+        MAIL_FROM: mailFrom,
+        MAIL_TO: mailTo,
+    };
+
+    const missing = Object.entries(requiredEnv)
+        .filter(([, value]) => !value || !String(value).trim())
+        .map(([key]) => key);
+
+    if (missing.length > 0) {
+        console.error('Configuração de servidor incompleta. Variáveis em falta:', missing);
+        return res.status(500).json({
+            error: 'Configuração de servidor incompleta',
+            // Opcional: útil durante o setup; remove se não quiseres expor nomes no HTTP
+            missing,
+        });
     }
 
     const record = {
