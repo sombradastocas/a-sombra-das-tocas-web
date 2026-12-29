@@ -1,16 +1,6 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
-import crypto from 'node:crypto';
+const crypto = require('node:crypto');
 
-interface RegistrationBody {
-    workshopSlug?: string;
-    name?: string;
-    email?: string;
-    phone?: string;
-    notes?: string;
-    consent?: boolean;
-}
-
-function encryptJson(payload: unknown, base64Key: string) {
+function encryptJson(payload, base64Key) {
     const key = Buffer.from(base64Key, 'base64');
     if (key.length !== 32) {
         throw new Error('ENCRYPTION_KEY invalida: precisa de 32 bytes em base64');
@@ -32,20 +22,16 @@ function encryptJson(payload: unknown, base64Key: string) {
     };
 }
 
-function isValidEmail(email: string): boolean {
+function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-function splitName(fullName: string): { name: string; email?: string } {
-    return { name: fullName };
-}
-
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+module.exports = async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const body = (req.body ?? {}) as RegistrationBody;
+    const body = req.body ?? {};
     const workshopSlug = String(body.workshopSlug ?? '').trim();
     const name = String(body.name ?? '').trim();
     const email = String(body.email ?? '').trim();
@@ -59,9 +45,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const encryptionKey = process.env.ENCRYPTION_KEY;
     const brevoApiKey = process.env.BREVO_API_KEY;
-    const mailFrom = process.env.MAIL_FROM; // ex.: inscricoes@sombradastocas.pt
+    const mailFrom = process.env.MAIL_FROM;
     const mailFromName = process.env.MAIL_FROM_NAME ?? 'A Sombra das Tocas';
-    const mailTo = process.env.MAIL_TO;     // ex.: organizacao@sombradastocas.pt
+    const mailTo = process.env.MAIL_TO;
 
     if (!encryptionKey || !brevoApiKey || !mailFrom || !mailTo) {
         return res.status(500).json({ error: 'Configuração de servidor incompleta' });
@@ -97,15 +83,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                     name: mailFromName,
                     email: mailFrom,
                 },
-                to: [
-                    {
-                        email: mailTo,
-                    },
-                ],
-                replyTo: {
-                    email,
-                    ...splitName(name),
-                },
+                to: [{ email: mailTo }],
+                replyTo: { email, name },
                 subject: `Nova inscrição: ${workshopSlug} (${record.id.slice(0, 8)})`,
                 textContent: [
                     `Workshop: ${workshopSlug}`,
@@ -133,4 +112,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         console.error('Erro ao processar inscrição:', err);
         return res.status(500).json({ error: 'Erro interno ao registar inscrição' });
     }
-}
+};
